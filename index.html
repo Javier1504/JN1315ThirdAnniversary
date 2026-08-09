@@ -102,6 +102,32 @@
   .gallery-grid .photo-frame{border-radius:16px;box-shadow:0 8px 18px rgba(0,0,0,.12);aspect-ratio:1/1;transition:transform .3s;}
   .gallery-grid .photo-frame:hover{transform:scale(1.04) rotate(-1deg);}
 
+  /* ===== kotak kado ===== */
+  .gift-section{padding:70px 24px;}
+  .gift-box{
+    border:none;cursor:pointer;font-family:inherit;
+    background:linear-gradient(135deg,var(--rose),var(--gold));
+    color:#fff;border-radius:24px;padding:30px 26px;max-width:360px;width:100%;
+    box-shadow:0 14px 30px rgba(0,0,0,.18);
+    display:flex;flex-direction:column;align-items:center;gap:8px;
+    animation:giftWiggle 3s ease-in-out infinite;
+    transition:transform .25s;
+  }
+  .gift-box:hover{transform:scale(1.03);}
+  .gift-box.opened{animation:none;transform:scale(.97);}
+  .gift-lid{font-size:2rem;display:block;transition:transform .4s ease;}
+  .gift-box.opened .gift-lid{transform:translateY(-14px) rotate(-18deg);}
+  .gift-body{font-size:2.4rem;}
+  .gift-msg{font-size:.9rem;line-height:1.5;font-weight:600;}
+  @keyframes giftWiggle{0%,100%{transform:rotate(0);}50%{transform:rotate(-2deg);}}
+
+  .gift-answer{
+    max-width:380px;margin:22px auto 0;font-family:'Caveat',cursive;font-size:1.5rem;
+    color:var(--rose);opacity:0;transform:translateY(14px);
+    transition:opacity .5s, transform .5s;
+  }
+  .gift-answer.show{opacity:1;transform:translateY(0);}
+
   /* ===== closing ===== */
   .closing{min-height:100vh;justify-content:center;gap:14px;}
   .closing h2{font-family:'Caveat',cursive;font-size:clamp(2.3rem,6vw,3.5rem);margin:4px 0 0;}
@@ -123,6 +149,7 @@
     .reveal{transition:none;opacity:1;transform:none;}
     .scroll-hint{animation:none;}
     .floating{display:none;}
+    .gift-box{animation:none;}
   }
 </style>
 </head>
@@ -231,6 +258,16 @@
     </div>
   </section>
 
+  <!-- ================= KADO ================= -->
+  <section class="gift-section reveal">
+    <button class="gift-box" id="giftBox" aria-expanded="false">
+      <span class="gift-lid">🎀</span>
+      <span class="gift-body">🎁</span>
+      <span class="gift-msg">aku ada kado buat kamu, kamu bisa milih mau dikasih tau sekarang, atau waktu kamu udah didekat kucing medium</span>
+    </button>
+    <p class="gift-answer" id="giftAnswer">tanyakan ke kucing medium dengan rasa sayang dan cinta dan ciuman 🐾💗</p>
+  </section>
+
   <!-- ================= CLOSING ================= -->
   <section class="closing section-dusk">
     <span class="floating" style="left:12%;animation-delay:0s;">🐾</span>
@@ -271,6 +308,17 @@
     hint.addEventListener('click', function(){
       var first = document.querySelector('.chapter');
       if(first) first.scrollIntoView({behavior:'smooth'});
+    });
+  }
+
+  var giftBox = document.getElementById('giftBox');
+  var giftAnswer = document.getElementById('giftAnswer');
+  if(giftBox){
+    giftBox.addEventListener('click', function(){
+      if(giftBox.classList.contains('opened')) return;
+      giftBox.classList.add('opened');
+      giftBox.setAttribute('aria-expanded','true');
+      giftAnswer.classList.add('show');
     });
   }
 })();
